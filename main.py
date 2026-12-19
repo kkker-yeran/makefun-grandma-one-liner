@@ -11,10 +11,23 @@ import stat
 import sys
 from pathlib import Path
 
-LINE = (
-    "SWEETIE THIS IS GRANDMA. YOUR COUSIN IS ENGAGED, NO PRESSURE. "
-    "SOUP'S READY, COME BEFORE YOUR UNCLE'S TUPPERWARE DOES."
-)
+# The entry is assembled from small fragments -- greeting, family news,
+# and the soup deadline -- rather than stored as one finished literal,
+# so each beat of grandma's text can be tuned on its own.
+GREETING = ["SWEETIE", "GRANDMA", "HERE."]
+FAMILY_NEWS = ["YOUR", "COUSIN", "GOT", "ENGAGED,", "NO", "PRESSURE."]
+SOUP_DEADLINE = [
+    "SOUP", "IS", "HOT,", "COME", "BEFORE",
+    "YOUR", "UNCLE", "BRINGS", "HIS", "TUPPERWARE.",
+]
+
+
+def build_line() -> str:
+    """Join the fragments into grandma's single caps-lock line."""
+    return " ".join(GREETING + FAMILY_NEWS + SOUP_DEADLINE)
+
+
+LINE = build_line()
 MAX_CHARS = 120
 DEFAULT_OUTPUT = "/output/entry.txt"
 
@@ -51,18 +64,24 @@ def main(argv=None) -> int:
     )
     args = parser.parse_args(argv)
 
+    # Re-assemble from the fragments at run time and validate that
+    # exact string, so what is checked is what gets written.
+    line = build_line()
     try:
-        validate(LINE)
+        validate(line)
+        for topic_word in ("GRANDMA", "SOUP"):
+            if topic_word not in line:
+                raise ValueError(f"entry must mention {topic_word}")
     except ValueError as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 1
 
     output = Path(args.output)
     output.parent.mkdir(parents=True, exist_ok=True)
-    output.write_text(LINE + "\n", encoding="utf-8")
+    output.write_text(line + "\n", encoding="utf-8")
     os.chmod(output, stat.S_IRUSR | stat.S_IWUSR | stat.S_IRGRP | stat.S_IROTH)  # 0644
 
-    print(LINE)
+    print(line)
     return 0
 
 

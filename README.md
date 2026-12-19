@@ -7,7 +7,7 @@ One line under the 120-character cap, caps lock and all: a cousin's
 engagement, zero pressure (allegedly), and soup that will not survive
 the uncle.
 
-> SWEETIE THIS IS GRANDMA. YOUR COUSIN IS ENGAGED, NO PRESSURE. SOUP'S READY, COME BEFORE YOUR UNCLE'S TUPPERWARE DOES.
+> SWEETIE GRANDMA HERE. YOUR COUSIN GOT ENGAGED, NO PRESSURE. SOUP IS HOT, COME BEFORE YOUR UNCLE BRINGS HIS TUPPERWARE.
 
 ## Run
 
